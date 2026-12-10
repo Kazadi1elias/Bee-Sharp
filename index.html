@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bee Sharp</title>
+<meta name="claude:search" content="Bee Sharp: a 12-week fingerpicking course for guitar beginners, styled like a rosewood guitar with a honeybee mascot. Weeks sit on the frets of a guitar neck; each week has a lesson, an animated six-string pattern player with plucked sound and metronome, colour-coded fingers, chord diagrams, recommended songs and a practice timer. Players log and rate sessions and the next week unlocks when they are ready.">
+<meta name="theme-color" content="#3a1a10">
+<meta name="description" content="Learn fingerpicking guitar in 12 weeks, one pattern at a time.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bee Sharp">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging teacher; feels like an instrument, not a form.
+   IDEA: the guitar itself, with a honeybee mascot (Bee Sharp); weeks are frets on a neck, the pattern plays on real strings.
+   PICTURE: rosewood neck with inlays + a six-string player whose strings vibrate as fingers light up.
+   COLOUR and TYPE: rosewood dominant, spruce/white support, pickguard orange accent; four finger colours; Familjen Grotesk + Inter.
+   LAYOUT: dark instrument band on top, light lesson notebook below; two columns from 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130c09);--ink:light-dark(#22150e,#f4eadf);--mut:light-dark(#6d594b,#b9a597);--card:light-dark(#f8f1e8,#1f1611);--line:light-dark(#eadccd,#36281f);--wood:#3a1a10;--wood2:#55271a;--cream:#f6e9da;--brass:#f2b632;--acc:#ef5a2a;--ok:#3f9a62;--p:#ef5a2a;--i:#25b0a0;--m:#e8b53a;--a:#d9577f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.small{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:radial-gradient(120% 90% at 85% 0%,#6a3220 0%,var(--wood) 55%);color:var(--cream);padding-bottom:10px;position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:700 14px Inter;color:var(--brass);letter-spacing:.02em}
+.top h1{font-size:clamp(34px,6vw,56px);color:#fff;margin-top:6px}
+.top .sub{color:#e6cdb6;margin:8px 0 16px;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:620px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font:700 clamp(18px,2.4vw,24px)/1.1 "Familjen Grotesk",sans-serif;color:#fff;white-space:nowrap}
+.stat span{font-size:13px;color:#e2c9b3}
+.rosette{width:clamp(120px,18vw,210px);height:auto;aspect-ratio:1;border-radius:28%;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.acct button{min-height:40px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff;font-size:14px}
+.acct #install{background:var(--brass);border-color:var(--brass);color:#2a1300;font-weight:700}
+.acct .st{font-size:13px;color:#e2c9b3}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.rosette{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band top">
+ <div class="wrap hero">
+  <div>
+   <div class="brand"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-2 2-1-1-5 5a4 4 0 1 1-3-3l5-5-1-1z" fill="currentColor"/></svg>Bee Sharp · 12-week fingerpicking course</div>
+   <h1>Bee Sharp</h1>
+   <p class="sub">One picking pattern a week, from your first thumb notes to a full song. Play the pattern, practise with the timer, log how it felt.</p>
+   <div class="stats" id="stats"></div>
+   <div class="acct"><button type="button" id="install" hidden>Install app</button><button type="button" id="auth" hidden>Sign in to sync</button><span class="st" id="syncst"></span></div>
+  </div>
+  <img class="rosette" src="icons/icon.svg" alt="" width="210" height="210">
+ </div>
+</header>
+
+<style>
+.neckwrap{background:var(--wood);padding:0 max(5vw,16px) 18px}
+.necklbl{display:flex;justify-content:space-between;gap:10px;color:#e2c9b3;font-size:13px;max-width:1240px;margin:0 auto 8px}
+.neck{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(62px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;
+ background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(217,173,79,.55) 13px 14.5px),linear-gradient(180deg,#2a120a,#3d1b10 50%,#2a120a);border-left:8px solid #efe3cc;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.fret{all:unset;box-sizing:border-box;scroll-snap-align:start;position:relative;height:92px;border-right:4px solid #b9b2a6;cursor:pointer;display:grid;place-items:center;text-align:center;transition:background .2s}
+.fret:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.fret .n{position:relative;z-index:1;font:700 20px "Familjen Grotesk",sans-serif;color:#fff;background:rgba(20,8,4,.72);border-radius:10px;padding:2px 8px;line-height:1.3}
+.fret .n small{display:block;font:600 10px Inter;color:#e2c9b3}
+.fret .dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#efe3cc;left:50%;transform:translateX(-50%);opacity:.9}
+.fret.lock{filter:saturate(.3) brightness(.7)}.fret.lock .n small::after{content:" · locked"}
+.fret.done .n{background:rgba(63,154,98,.85)}
+.fret.cur{background:rgba(239,90,42,.35)}.fret.cur .n{background:var(--acc)}
+.fret.cur::after{content:"";position:absolute;inset:6px;border:2px solid var(--acc);border-radius:10px}
+.phases{max-width:1240px;margin:10px auto 0;display:grid;grid-template-columns:4fr 2fr 3fr 3fr;gap:6px;font-size:12px;color:#e2c9b3}
+.phases span{border-top:3px solid;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:780px){.phases{display:none}}
+</style>
+<nav class="neckwrap" aria-label="Weeks">
+ <div class="necklbl"><span>Each fret is a week. Tap one to open it.</span><span id="sched"></span></div>
+ <div class="neck" id="neck"></div>
+ <div class="phases"><span style="border-color:var(--p)">Foundations · weeks 1 to 4</span><span style="border-color:var(--i)">Flow · 5 to 6</span><span style="border-color:var(--m)">Travis · 7 to 9</span><span style="border-color:var(--a)">Mastery · 10 to 12</span></div>
+</nav>
+
+<style>
+.player{background:linear-gradient(var(--wood),#2a120a);color:var(--cream);padding-top:12px}
+.ptitle{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ptitle h2{color:#fff;font-size:clamp(26px,4vw,40px)}
+.phase{display:inline-block;font:700 12px Inter;border-radius:20px;padding:3px 10px;color:#1a0b05;margin-bottom:8px}
+.tag{font-size:14px;color:#e2c9b3}
+.fig{position:relative;min-height:290px;margin:14px 0 8px;border-radius:16px;background:linear-gradient(180deg,#2b130b,#1c0c06);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.35)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes vib{0%{transform:translateY(0)}25%{transform:translateY(-1.6px)}50%{transform:translateY(1.4px)}75%{transform:translateY(-.8px)}100%{transform:translateY(0)}}
+.vib{animation:vib .09s linear 4}
+@keyframes pop{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.ctl #play{background:var(--acc);border-color:var(--acc);font-weight:700;min-width:150px}
+.ctl label{display:flex;align-items:center;gap:8px;color:#e2c9b3;font-size:14px;min-height:44px}
+.ctl input[type=range]{width:140px;accent-color:var(--acc)}
+.bpm{font:700 22px "Familjen Grotesk",sans-serif;color:#fff;min-width:86px;text-align:center;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.chips .l{font-size:13px;color:#e2c9b3;margin-right:4px}
+.chips button{min-height:40px;background:transparent;border-color:rgba(255,255,255,.25);color:#e2c9b3;font-weight:600}
+.chips button.on{background:var(--cream);color:var(--wood);border-color:var(--cream)}
+.fkey{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px;color:#e2c9b3}
+.fkey span{display:flex;align-items:center;gap:6px}
+.fkey i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 13px Inter;font-style:normal;color:#1a0b05}
+</style>
+<section class="band player" aria-label="Pattern player">
+ <div class="wrap">
+  <div class="ptitle"><div><span class="phase" id="phase"></span><h2 id="wtitle"></h2></div><span class="tag" id="wtag"></span></div>
+  <div class="fig" id="fig"><svg id="tab" role="img" aria-label="Picking pattern on six strings"></svg></div>
+  <div class="ctl">
+   <button id="play" type="button">▶ Play pattern</button>
+   <button id="slow" type="button" aria-label="Slower">−5</button>
+   <span class="bpm" id="bpmv"></span>
+   <button id="fast" type="button" aria-label="Faster">+5</button>
+   <label><input type="range" id="bpm" min="40" max="140" step="1" aria-label="Tempo"></label>
+   <label><input type="checkbox" id="met" checked> Metronome</label>
+   <label><input type="checkbox" id="snd" checked> Guitar sound</label>
+  </div>
+  <div class="chips" id="chips" aria-label="Chords in the loop"></div>
+  <div class="fkey"><span><i style="background:var(--p)">p</i>thumb · E A D</span><span><i style="background:var(--i)">i</i>index · G</span><span><i style="background:var(--m)">m</i>middle · B</span><span><i style="background:var(--a)">a</i>ring · high e</span></div>
+ </div>
+</section>
+
+<style>
+.grid{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.goal{font:600 clamp(19px,2.2vw,23px)/1.35 "Familjen Grotesk",sans-serif;margin:10px 0 18px;max-width:40ch;text-wrap:balance}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--wood);color:var(--cream);font:700 16px "Familjen Grotesk"}
+.sec{margin-top:26px}.sec>h3{margin-bottom:10px}
+.chords{display:flex;flex-wrap:wrap;gap:10px}
+.cd{width:104px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px 10px}
+.cd svg{width:96px;height:118px;display:block;margin:0 auto;color:var(--ink)}
+.cd b{font:700 17px "Familjen Grotesk",sans-serif}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.note{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.note.w{background:light-dark(#fff1ec,#2a1610);border-color:light-dark(#f5cdbd,#4a2618)}
+.note.g{background:light-dark(#eef7f1,#12201a);border-color:light-dark(#c9e6d3,#24402f)}
+.note ul{margin:6px 0 0;padding-left:18px}.note li{margin:4px 0}
+.code{font:600 14px/1.6 ui-monospace,Menlo,monospace;background:var(--card);border-radius:10px;padding:8px 12px;display:inline-block;margin-top:6px;overflow-wrap:anywhere}
+</style>
+<main class="band">
+ <div class="wrap grid">
+  <section id="lesson" aria-label="Lesson"></section>
+  <aside>
+   <style>
+   .today{background:var(--wood);color:var(--cream);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+   .today h3{color:#fff}
+   .coach{margin:8px 0 12px;color:#f1dfcd}.coach b{color:#fff}
+   .meter{height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:6px 0 4px}
+   .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--ok));transition:width .4s}
+   .today .small{color:#e2c9b3}
+   .timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+   .ring{width:104px;height:104px}
+   .tbtn{display:flex;flex-wrap:wrap;gap:6px}
+   .tbtn button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;min-height:40px}
+   .tbtn #tgo{background:var(--acc);border-color:var(--acc);font-weight:700}
+   .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:16px}
+   .box h3{margin-bottom:4px}
+   form{display:grid;gap:12px;margin-top:12px}
+   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+   label.f{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+   input[type=number],textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+   textarea{min-height:64px;resize:vertical}
+   .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+   .seg button{padding:0 6px;font-size:14px;background:var(--bg)}
+   .seg button.on[data-r=easy]{background:var(--ok);border-color:var(--ok);color:#fff}
+   .seg button.on[data-r=right]{background:var(--m);border-color:var(--m);color:#2a1a00}
+   .seg button.on[data-r=hard]{background:var(--acc);border-color:var(--acc);color:#fff}
+   .save{background:var(--wood);border-color:var(--wood);color:#fff;font-weight:700}
+   .save:disabled{opacity:.5;cursor:not-allowed}
+   .skip{background:transparent;border:0;color:var(--mut);text-decoration:underline;padding:0;margin-top:8px;font-size:14px}
+   .songs{list-style:none;padding:0;margin:8px 0 0}
+   .songs li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+   .disc{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--acc) 0 6px,#1a0b05 7px 8px,#2c160d 9px 100%);box-shadow:inset 0 0 0 2px #3a1a10}
+   .songs a{color:var(--ink);font-weight:700;text-decoration:none}.songs a:hover{color:var(--acc)}
+   .songs a::after{content:" ↗";color:var(--acc)}
+   .lv{display:flex;gap:3px}.lv i{width:7px;height:18px;border-radius:3px;background:var(--line)}.lv i.f{background:var(--acc)}
+   .hist{list-style:none;padding:0;margin:8px 0 0}
+   .hist li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+   .hist .x{min-height:36px;padding:0 10px;font-size:13px;background:transparent}
+   .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:1px 8px;white-space:nowrap}
+   .p-easy{background:#d9efe1;color:#1f5a35}.p-right{background:#f6e6bf;color:#6a4a10}.p-hard{background:#f8d6cb;color:#8a2a10}
+   </style>
+   <div class="today">
+    <h3 id="thead">Today's session</h3>
+    <div class="coach" id="coach"></div>
+    <div class="timer">
+     <svg class="ring" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle id="arc" cx="52" cy="52" r="44" fill="none" stroke="var(--brass)" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 52 52)"/><text id="tval" x="52" y="58" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="22" fill="#fff">00:00</text></svg>
+     <div><div class="small" id="tgoal">Practice timer</div><div class="tbtn" style="margin-top:8px"><button id="tgo" type="button">Start</button><button id="treset" type="button">Reset</button><button id="tuse" type="button">Use in log</button></div></div>
+    </div>
+   </div>
+   <div class="box">
+    <h3>Songs for this week</h3>
+    <p class="small">Easiest first. Each opens a lesson search on YouTube.</p>
+    <ul class="songs" id="songs"></ul>
+   </div>
+   <div class="box">
+    <h3>Log a practice session</h3>
+    <form id="log">
+     <div class="two">
+      <label class="f">Minutes<input type="number" id="min" min="1" max="300" value="15" inputmode="numeric"></label>
+      <label class="f">Clean tempo (BPM)<input type="number" id="lbpm" min="30" max="200" inputmode="numeric"></label>
+     </div>
+     <div><span class="small">How did it feel?</span>
+      <div class="seg" id="seg"><button type="button" data-r="easy">Too easy</button><button type="button" data-r="right" class="on">Just right</button><button type="button" data-r="hard">Struggling</button></div>
+     </div>
+     <label class="f">Note (optional)<textarea id="note" placeholder="e.g. C to G change still slow"></textarea></label>
+     <button class="save" type="submit" id="savebtn">Save session</button>
+    </form>
+    <button class="skip" type="button" id="skip">I already play this: unlock next week</button>
+   </div>
+   <div class="box">
+    <h3>History</h3>
+    <ul class="hist" id="hist"></ul>
+   </div>
+  </aside>
+ </div>
+</main>
+
+<style>
+#authdlg{border:0;border-radius:20px;padding:0;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#authdlg::backdrop{background:rgba(20,8,4,.6)}
+#authdlg .hd{background:var(--wood);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:12px}
+#authdlg .hd img{width:44px;height:44px;border-radius:12px}
+#authdlg .bd{padding:18px 20px 20px;display:grid;gap:12px}
+#authdlg input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#authdlg .primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#authdlg .link{background:none;border:0;padding:0;min-height:36px;color:var(--acc);font-weight:600;text-decoration:underline;justify-self:start}
+#authdlg .or{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}#authdlg .or::before,#authdlg .or::after{content:"";flex:1;border-top:1px solid var(--line)}
+#authdlg .google{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;background:var(--bg)}
+#autherr{margin:0;font-size:14px;color:var(--acc);min-height:1em}#autherr.okmsg{color:var(--ok)}
+#authdlg .x{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.12);border:0;color:#fff;width:40px;min-height:40px;padding:0;border-radius:50%}
+</style>
+<dialog id="authdlg" aria-labelledby="authttl">
+ <div class="hd"><img src="icons/icon.svg" alt=""><div><h3 id="authttl">Sign in to Bee Sharp</h3><div class="small" style="color:#e2c9b3">Keep your progress on every device.</div></div></div>
+ <button class="x" type="button" id="authx" aria-label="Close">✕</button>
+ <form class="bd" id="authform" novalidate>
+  <label class="f" id="namerow" hidden>Your name<input type="text" id="aname" autocomplete="name" maxlength="60"></label>
+  <label class="f">Email<input type="email" id="aemail" autocomplete="email" required></label>
+  <label class="f">Password<input type="password" id="apass" autocomplete="current-password" minlength="6" required></label>
+  <p id="autherr" role="alert"></p>
+  <button class="primary" type="submit" id="asubmit">Sign in</button>
+  <button class="link" type="button" id="aforgot">Forgot password?</button>
+  <button class="link" type="button" id="amode">New here? Create an account</button>
+  <div class="or">or</div>
+  <button class="google" type="button" id="agoogle"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 38.2 44 33 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+ </form>
+</dialog>
+
+<script>
+{
+const OPEN=[40,45,50,55,59,64],SN=['E','A','D','G','B','e'];
+const FC={p:"#ef5a2a",i:"#25b0a0",m:"#e8b53a",a:"#d9577f"};
+const PH=[[1,4,"Foundations","#ef5a2a"],[5,6,"Flow","#25b0a0"],[7,9,"Travis","#e8b53a"],[10,12,"Mastery","#d9577f"]];
+const phase=n=>PH.find(p=>n>=p[0]&&n<=p[1]);
+const CH={
+ C:{f:[-1,3,2,0,1,0],r:1,a:2},G:{f:[3,2,0,0,0,3],r:0,a:2},Am:{f:[-1,0,2,2,1,0],r:1,a:2},Em:{f:[0,2,2,0,0,0],r:0,a:2},
+ D:{f:[-1,-1,0,2,3,2],r:2,a:3},E:{f:[0,2,2,1,0,0],r:0,a:2},Fmaj7:{f:[-1,-1,3,2,1,0],r:2,a:3},F:{f:[1,3,3,2,1,1],r:0,a:2,b:1},
+ Dm:{f:[-1,-1,0,2,3,1],r:2,a:3},A:{f:[-1,0,2,2,2,0],r:1,a:2},Bm:{f:[-1,2,4,4,3,2],r:1,a:2,b:2}};
+const W=[
+{t:"Thumb on the bass",p:"R . A . R . A .",g:2,bpm:[60,80],c:["Em","Am"],
+ goal:"Give each finger a job and make your thumb steady on the bass strings.",
+ how:["Rest your forearm on the guitar so your hand hangs over the sound hole. Keep the wrist slightly arched, not flat.","Assign fingers: thumb (p) owns the E, A and D strings, index (i) the G, middle (m) the B, ring (a) the high e.","Hold Em. With the thumb only, play the root bass note on beat 1, then the D string on beat 3. Push through the string with the side of the thumb.","Change to Am and repeat. Keep the beat even even if the chord change is late."],
+ bad:["Plucking upwards and away from the guitar, which makes a thin, snappy sound.","Looking at the picking hand the whole time. Glance, then feel."],
+ practice:"10 to 15 minutes a day, 5 days. Target: thumb steady at 80 BPM across Em and Am.",mins:15},
+{t:"The pinch",p:"R345 . A . R345 . A .",g:2,bpm:[60,85],c:["G","D","Am","C"],
+ goal:"Play bass and treble at the same time with a clean pinch.",
+ how:["Rest p, i, m and a on their strings before you play. This is called planting.","Squeeze: thumb pushes down while i, m and a pull up into your palm, all together.","Follow with a thumb note on the alternate bass string.","Loop G, D, Am, C at one chord per bar."],
+ bad:["Fingers arriving one by one. The pinch should sound like one event.","Pulling so hard the strings slap the frets."],
+ practice:"15 minutes a day. Target: clean pinch and chord changes at 85 BPM.",mins:15},
+{t:"Forward arpeggio",p:"R 3 4 5 A 3 4 5",g:2,bpm:[60,90],c:["C","Am","G","Em"],
+ goal:"Roll through the strings p, i, m, a so each note rings into the next.",
+ how:["Play the root bass with p, then i, m, a one after another, then the alternate bass and i, m, a again.","Keep your left hand fingers down so every note rings for the whole bar.","Count out loud: 1 and 2 and 3 and 4 and. Each note gets one count.","Start slowly. Even and quiet beats fast and messy."],
+ bad:["Lifting the left-hand fingers early, which cuts notes off.","The ring finger (a) playing louder than the others. Aim for even volume."],
+ practice:"15 to 20 minutes a day. Target: smooth arpeggio at 90 BPM through all four chords.",mins:20},
+{t:"Up and down arpeggio",p:"R 3 4 5 4 3",g:3,bpm:[45,70],c:["Am","C","D","Fmaj7","E"],
+ goal:"Go up and back down the strings in a rolling 6/8 feel.",
+ how:["The pattern is p, i, m, a, m, i: six notes per bar, counted 1 to 6 with weight on 1 and 4.","The metronome clicks on 1 and 4 here, so tempo is counted in dotted quarter notes.","Fmaj7 stands in for F until barre chords in week 10.","Loop the five chords. This is exactly the shape of House of the Rising Sun."],
+ bad:["Rushing the way back down (m, i).","Losing the 6/8 lilt by accenting every note the same."],
+ practice:"20 minutes a day. Target: 70 BPM with the chord change landing on beat 1.",mins:20},
+{t:"Changing chords in time",p:"R 3 4 3 5 3 4 3",g:2,bpm:[65,95],c:["G","Em","C","D"],
+ goal:"Keep the picking hand going while the fretting hand changes chords.",
+ how:["New pattern: p, i, m, i, a, i, m, i. The index finger becomes the anchor.","Do one-minute changes: switch G to Em to C to D as many times as you can in 60 seconds and write the number down.","Start moving the left hand on the last note of the bar, not after the next beat.","If a change is late, keep picking open strings. Never stop the right hand."],
+ bad:["Stopping the pattern to fix a chord. Musicians keep time first.","Squeezing the neck too hard during changes."],
+ practice:"20 minutes a day, including 5 minutes of one-minute changes. Target: 95 BPM.",mins:20},
+{t:"Thumb independence",p:"R 3 A 3 R 3 A 3",g:2,bpm:[60,90],c:["G","C","D"],
+ goal:"Make the thumb run on autopilot while the index fills the off-beats.",
+ how:["Thumb on every beat (root, alternate, root, alternate). Index on every 'and'.","Practise the thumb alone for one minute first, then add the index.","Say 'thumb, and, thumb, and' to lock it in.","This is the foundation of Travis picking next week."],
+ bad:["Thumb speeding up when the index joins.","Thumb hitting two strings at once."],
+ practice:"20 minutes a day. Target: 90 BPM without thinking about the thumb.",mins:20},
+{t:"Basic Travis picking",p:"R5 . A 4 R 3 A 4",g:2,bpm:[55,85],c:["C","G","Am","Em"],
+ goal:"Learn the classic Travis pattern: alternating thumb with fingers between the beats.",
+ how:["Beat 1: pinch root bass with a on the high e. Then thumb alternate bass, m on the B, thumb root, i on the G, thumb alternate, m on the B.","Learn it on C only until it feels automatic, then add the other chords.","Keep the thumb exactly as it was last week. The fingers fit around it.","Tap your foot on the thumb notes."],
+ bad:["Fingers landing on the beat with the thumb (except the pinch on 1).","Giving up after two days. This takes everyone a week or two to click."],
+ practice:"20 to 25 minutes a day. Target: 85 BPM through four chords.",mins:25},
+{t:"Travis with more motion",p:"R5 . A 4 R5 3 A 4",g:2,bpm:[65,100],c:["C","G","Am","D"],
+ goal:"Add a second pinch and make the pattern sound like music, not an exercise.",
+ how:["Same thumb as last week. Add a pinch on beat 3 as well.","Play quieter bass and slightly louder treble so the top notes sing.","Practise with a chord changing every bar, then every two beats.","Try resting the side of your palm lightly on the bass strings for a warmer sound."],
+ bad:["Everything at the same volume.","Speeding up on easy chords and slowing on hard ones."],
+ practice:"25 minutes a day. Target: 100 BPM.",mins:25},
+{t:"Syncopation",p:"R5 4 A 3 R 5 A4 3",g:2,bpm:[60,95],c:["G","C","D","Em"],
+ goal:"Put finger notes off the beat so the pattern bounces.",
+ how:["The fingers now play every 'and', and some treble notes land between thumb notes.","Learn it two beats at a time, then join the halves.","Record yourself on your phone and listen back for an even thumb.","Use the metronome at the starting tempo for every first run of the day."],
+ bad:["Letting the off-beat notes pull the thumb out of time.","Skipping the slow warm-up."],
+ practice:"25 minutes a day. Target: 95 BPM.",mins:25},
+{t:"Barre chords while picking",p:"R 3 4 5 A 3 4 5",g:2,bpm:[55,85],c:["F","Bm","G","D"],
+ goal:"Keep every string ringing on barre chords while you pick.",
+ how:["Barre with the bony side of your index finger, not the soft middle. Roll it slightly toward the headstock.","Pick each string one at a time slowly and fix any that buzz.","Use the forward arpeggio from week 3 so the picking hand is easy while the fretting hand learns.","Rest the fretting hand between runs. Strength builds over days, not minutes."],
+ bad:["Squeezing with the thumb behind the neck until it hurts.","Practising barre chords for 30 minutes straight on day one."],
+ practice:"20 minutes a day with breaks. Target: clean F and Bm at 85 BPM.",mins:20},
+{t:"Melody on top",p:"R5 . A . R4 . A 3",g:2,bpm:[60,85],c:["C","G","Am","Em"],
+ goal:"Pick out a melody on the treble strings while the thumb keeps the bass going.",
+ how:["The pinches move between strings: the top note of each pinch is the tune.","Hum the melody line as you play to hear it.","Make the melody notes louder than the bass.","Try adding your own melody notes by lifting or adding a left-hand finger."],
+ bad:["Melody notes buried under the bass.","Stopping the thumb to think about the melody."],
+ practice:"25 minutes a day. Target: 85 BPM with a clear melody.",mins:25},
+{t:"Putting it all together",p:"R5 4 A 3 R4 5 A 3",g:2,bpm:[70,110],c:["G","C","D","Em","Am"],
+ goal:"Play one full song from start to finish and record it.",
+ how:["Pick one song from this week's list (or any earlier week) as your showcase piece.","Split it into sections and loop the hardest part at a slower tempo.","Play it for someone, or record a video. Performing reveals what practice hides.","Go back to week 1's drills once a week to keep the basics sharp."],
+ bad:["Only playing the parts you already know.","Never playing it all the way through without stopping."],
+ practice:"30 minutes a day. Target: one full song recorded.",mins:30}];
+const SONGS=[
+[["A Horse with No Name","America","Two chord shapes; slow, steady bass"],["Eleanor Rigby (bass line)","The Beatles","Em and C; thumb practice"]],
+[["Knockin' on Heaven's Door","Bob Dylan","G D Am C; one pinch per beat"],["Stand by Me","Ben E. King","G Em C D; pinch then bass"]],
+[["Nothing Else Matters (intro)","Metallica","Em with open strings; a forward roll"],["Let It Be","The Beatles","C G Am F (use Fmaj7)"]],
+[["House of the Rising Sun","The Animals","Am C D F E; the classic 6/8 arpeggio"],["Hallelujah","Leonard Cohen","C Am F G E in 6/8"]],
+[["Blowin' in the Wind","Bob Dylan","G C D; easy changes"],["Perfect","Ed Sheeran","G Em C D; gentle 6/8 picking"]],
+[["Love Me Tender","Elvis Presley","D E A; slow and simple"],["Leaving on a Jet Plane","John Denver","G C D; steady thumb"]],
+[["Freight Train","Elizabeth Cotten","C G E F; the classic first Travis song"],["The Boxer","Simon & Garfunkel","C Am G; Travis pattern"]],
+[["Landslide","Fleetwood Mac","C G/B Am; Travis picking"],["Dust in the Wind","Kansas","C Am G D; Travis-style roll"]],
+[["Vincent","Don McLean","G C D Em; flowing syncopated picking"],["Fast Car","Tracy Chapman","Signature syncopated riff"]],
+[["The Scientist","Coldplay","Dm Bb F; barre practice"],["Hey There Delilah","Plain White T's","D F#m; barre in a picking song"]],
+[["Annie's Song","John Denver","Melody over a moving bass"],["Tears in Heaven","Eric Clapton","Melody and bass together"]],
+[["Here Comes the Sun","The Beatles","Capo 7; melody and picking"],["Blackbird","The Beatles","Showcase piece; melody with a pedal note"]]];
+const LV=[[1,1],[1,1],[1,2],[2,2],[1,2],[1,2],[2,2],[2,3],[2,3],[2,2],[3,3],[3,3]];
+
+const KEY="beesharp.v1",$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dnum=s=>{const[y,m,d]=s.split("-").map(Number);return Math.round(new Date(y,m-1,d)/864e5)};
+let S={start:today(),unlocked:1,view:1,logs:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.logs))S=Object.assign(S,s)}catch(e){}
+const save=()=>{S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.BeeSharpCloud)window.BeeSharpCloud.push(S)};
+let rating="right",sel=[],bpm=60,lastDel=null;
+
+const parse=p=>p.split(" ").map(t=>t==="."?[]:t.split(""));
+const res=(tok,ch)=>tok==="R"?ch.r:tok==="A"?ch.a:+tok;
+const fing=tok=>tok==="R"||tok==="A"?"p":{3:"i",4:"m",5:"a"}[tok];
+
+function evalW(n){const L=S.logs.filter(l=>l.week===n),l2=L.slice(-2);
+ const hard=l2.length===2&&l2.every(l=>l.rating==="hard"),easy=L.filter(l=>l.rating==="easy").length;
+ return{L,hard,ok:(L.length>=3&&!l2.some(l=>l.rating==="hard"))||easy>=2}}
+function suggest(n){const w=W[n-1],L=S.logs.filter(l=>l.week===n&&l.bpm);if(!L.length)return w.bpm[0];
+ const l=L[L.length-1];return Math.max(40,Math.min(w.bpm[1]+10,l.bpm+(l.rating==="easy"?5:l.rating==="hard"?-10:2)))}
+function streak(){const ds=new Set(S.logs.map(l=>dnum(l.date)));let d=dnum(today());if(!ds.has(d))d--;let n=0;while(ds.has(d)){n++;d--}return n}
+
+function renderTop(){const mins=S.logs.reduce((a,l)=>a+(+l.min||0),0),exp=Math.min(12,Math.floor((dnum(today())-dnum(S.start))/7)+1),st=streak();
+ $("stats").innerHTML=`<div class="stat"><b>${S.unlocked} / 12</b><span>weeks unlocked</span></div><div class="stat"><b>${st} day${st===1?"":"s"}</b><span>streak</span></div><div class="stat"><b>${mins>=60?(mins/60).toFixed(1)+" h":mins+" min"}</b><span>practised</span></div><div class="stat"><b>${S.logs.length}</b><span>sessions</span></div>`;
+ $("sched").textContent=`Calendar week ${exp}: ${S.unlocked>exp?"you're ahead":S.unlocked===exp?"right on track":"take your time, no rush"}`;
+ const inl={3:1,5:1,7:1,9:1,12:2};
+ $("neck").innerHTML=W.map((w,i)=>{const n=i+1,c=["fret",n===S.view?"cur":"",n>S.unlocked?"lock":"",n<S.unlocked?"done":""].join(" ");
+  const d=inl[n]===1?`<span class="dot" style="top:39px"></span>`:inl[n]===2?`<span class="dot" style="top:16px"></span><span class="dot" style="top:62px"></span>`:"";
+  return`<button type="button" class="${c}" data-w="${n}" aria-label="Week ${n}: ${esc(w.t)}${n>S.unlocked?", locked":""}" aria-current="${n===S.view}">${d}<span class="n">${n}<small>${n<S.unlocked?"done":"week"}</small></span></button>`}).join("");
+ const cur=$("neck").querySelector(".cur");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"})}
+
+function renderWeek(){const n=S.view,w=W[n-1],ph=phase(n);
+ $("phase").textContent=`${ph[2]} · week ${n}`;$("phase").style.background=ph[3];
+ $("wtitle").textContent=w.t;
+ $("wtag").textContent=(w.g===3?"6/8 feel":"4/4 time")+` · start ${w.bpm[0]}, aim for ${w.bpm[1]} BPM`+(n>S.unlocked?" · preview":"");
+ sel=w.c.slice();bar=0;setBpm(suggest(n));renderChips();draw();
+ const code=w.p.split(" ").map(t=>t==="."?"·":t.split("").map(fing).join("+")).join("  ");
+ $("lesson").innerHTML=`<h2>This week's lesson</h2><p class="goal">${esc(w.goal)}</p>
+ <ol class="steps">${w.how.map(h=>`<li><span>${esc(h)}</span></li>`).join("")}</ol>
+ <div class="sec"><h3>The pattern, written out</h3><span class="code">${esc(code)}</span><p class="small">p = thumb, i = index, m = middle, a = ring, + = played together, · = rest. Thumb notes go to the chord's root and then the alternate bass string.</p></div>
+ <div class="sec"><h3>Chords this week</h3><div class="chords">${w.c.map(chordSvg).join("")}</div></div>
+ <div class="sec two-col"><div class="note w"><h3>Watch out for</h3><ul>${w.bad.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div><div class="note g"><h3>Practice plan</h3><p style="margin:6px 0 0">${esc(w.practice)}</p></div></div>`;
+ $("songs").innerHTML=SONGS[n-1].map((s,k)=>{const lv=LV[n-1][k];return`<li><span class="disc" aria-hidden="true"></span><div><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[0]+" "+s[1]+" fingerpicking lesson")}" target="_blank" rel="noopener">${esc(s[0])}</a><div class="small">${esc(s[1])} · ${esc(s[2])}</div></div><span class="lv" aria-label="Difficulty ${lv} of 3">${[1,2,3].map(x=>`<i class="${x<=lv?"f":""}"></i>`).join("")}</span></li>`}).join("");
+ $("lbpm").value=suggest(n);const lock=n>S.unlocked;$("savebtn").disabled=lock;$("savebtn").textContent=lock?"Unlock this week first":"Save session";
+ $("skip").hidden=n!==S.unlocked||n===12;$("tgoal").textContent=`Practice timer · goal ${w.mins} min`;tdraw();
+ renderCoach();renderHist();renderTop()}
+
+function renderCoach(note){const n=S.view,e=evalW(n);let h;
+ if(n>S.unlocked)h=`<b>Locked for now.</b> Finish week ${S.unlocked} first. You can still read this lesson and try the pattern.`;
+ else if(n<S.unlocked)h=`<b>Week ${n} complete.</b> Come back for a 5-minute warm-up any time.`;
+ else if(e.hard)h=`<b>Two tough sessions in a row.</b> That's normal. Drop to ${suggest(n)} BPM, spend 5 minutes on ${n>1?"week "+(n-1)+"'s pattern":"the thumb alone"}, then try again. Slow and clean wins.`;
+ else if(e.ok&&n===12)h=`<b>Course complete!</b> Keep your showcase song going and revisit any week.`;
+ else{const need=Math.max(0,3-e.L.length);h=`Warm up with the pattern at <b>${suggest(n)} BPM</b>, then play a song from the list. ${need?`${need} more good session${need>1?"s":""} unlocks week ${n+1}.`:"One more good session unlocks the next week."}`}
+ const pct=n<S.unlocked?100:Math.min(100,e.L.length/3*100);
+ $("coach").innerHTML=(note||"")+h+`<div class="meter"><i style="width:${pct}%"></i></div><span class="small">${e.L.length} session${e.L.length===1?"":"s"} this week</span>`}
+
+function renderHist(){const L=S.logs.slice().reverse().slice(0,20);
+ $("hist").innerHTML=(lastDel?`<li><span class="small">Session deleted.</span><button class="x" type="button" id="undo">Undo</button></li>`:"")+(L.length?L.map(l=>`<li><div><b>Week ${l.week}</b> · ${esc(l.date)}<br><span class="small">${esc(l.min)} min${l.bpm?" · "+esc(l.bpm)+" BPM":""}</span> <span class="pill p-${esc(l.rating)}">${{easy:"Too easy",right:"Just right",hard:"Struggling"}[l.rating]||""}</span>${l.note?`<br><span class="small">${esc(l.note)}</span>`:""}</div><button class="x" type="button" data-del="${esc(l.id)}">Delete</button></li>`).join(""):`<li class="small">No sessions yet. Play the pattern, start the timer, then log your first session here.</li>`)}
+
+function chordSvg(name){const c=CH[name],x=i=>14+i*14,y=j=>26+j*20;let s=`<line x1="14" y1="26" x2="84" y2="26" stroke="currentColor" stroke-width="${c.b?1.5:4}"/>`;
+ for(let i=0;i<6;i++)s+=`<line x1="${x(i)}" y1="26" x2="${x(i)}" y2="106" stroke="currentColor" opacity=".55"/>`;
+ for(let j=1;j<=4;j++)s+=`<line x1="14" y1="${y(j)}" x2="84" y2="${y(j)}" stroke="currentColor" opacity=".35"/>`;
+ if(c.b)s+=`<rect x="9" y="${y(c.b-1)+4}" width="80" height="12" rx="6" fill="var(--acc)"/>`;
+ c.f.forEach((f,i)=>{if(f<0)s+=`<text x="${x(i)}" y="20" text-anchor="middle" font-size="12" fill="currentColor">×</text>`;else if(f===0)s+=`<circle cx="${x(i)}" cy="15" r="4" fill="none" stroke="currentColor"/>`;else if(!(c.b&&f===c.b))s+=`<circle cx="${x(i)}" cy="${y(f-1)+10}" r="6.5" fill="var(--wood)"/>`});
+ return`<div class="cd"><svg viewBox="0 0 98 118" role="img" aria-label="${name} chord diagram">${s}</svg><b>${name}</b>${c.b?'<div class="small">barre</div>':""}</div>`}
+
+function renderChips(){$("chips").innerHTML=`<span class="l">Loop:</span>`+W[S.view-1].c.map(c=>`<button type="button" class="${sel.includes(c)?"on":""}" data-c="${c}" aria-pressed="${sel.includes(c)}">${c}</button>`).join("")}
+function setBpm(b){bpm=Math.max(40,Math.min(140,b));$("bpm").value=bpm;$("bpmv").textContent=bpm+" BPM"}
+
+/* pattern view */
+let bar=0,cur=-1;
+function draw(){const s=$("tab"),Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const w=W[S.view-1],steps=parse(w.p),cn=sel.length?sel[bar%sel.length]:w.c[0],ch=CH[cn];
+ const nar=Wd<520,L=nar?30:56,R=nar?10:22,T=48,B=40,cw=(Wd-L-R)/steps.length,rh=(H-T-B)/5,ry=si=>T+(5-si)*rh,hit=new Set();
+ if(cur>=0)steps[cur].forEach(t=>hit.add(res(t,ch)));
+ let g=`<text x="${L}" y="30" font-family="Familjen Grotesk" font-size="22" font-weight="700" fill="#fff">${cn}</text>`;
+ if(!nar)g+=`<text x="${Wd-R}" y="30" text-anchor="end" font-size="13" fill="#e2c9b3">${sel.length>1?"chord changes every bar":"single chord loop"}</text>`;
+ steps.forEach((_,k)=>{const on=k===cur;g+=`<rect x="${L+k*cw+2}" y="${T-14}" width="${cw-4}" height="${H-T-B+28}" rx="10" fill="#fff" opacity="${on?.13:k%w.g===0?.035:0}"/>`;
+  const lab=w.g===3?String(k+1):(k%2===0?String(k/2+1):"&");
+  g+=`<text x="${L+k*cw+cw/2}" y="${H-12}" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="${k%w.g===0?16:13}" fill="${on?"#ef5a2a":k%w.g===0?"#f6e9da":"#a88e7b"}">${lab}</text>`});
+ for(let si=0;si<6;si++){const m=ch.f[si]<0,v=hit.has(si);
+  g+=`<g class="${v?"vib":""}"><line x1="${L-8}" x2="${Wd-R}" y1="${ry(si)}" y2="${ry(si)}" stroke="${m?"#5a3a2c":v?"#ffe29a":"#d9ad4f"}" stroke-width="${1+(5-si)*.5+(v?.8:0)}" stroke-dasharray="${m?"3 5":"none"}"/></g><text x="${L-16}" y="${ry(si)+4.5}" text-anchor="end" font-size="13" font-weight="600" fill="${m?"#7a5a48":"#e2c9b3"}">${m?"×":SN[si]}</text>`}
+ steps.forEach((toks,k)=>toks.forEach(t=>{const si=res(t,ch),cx=L+k*cw+cw/2,cy=ry(si),r=Math.min(14,cw/2.5,rh/2.1),on=k===cur,f=fing(t);
+  if(on)g+=`<circle cx="${cx}" cy="${cy}" r="${r+9}" fill="${FC[f]}" opacity=".28"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${on?r+2:r}" fill="${FC[f]}" stroke="${on?"#fff":"rgba(0,0,0,.35)"}" stroke-width="${on?2.5:1}"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="${Math.max(11,r)}" font-weight="700" fill="#1a0b05">${f}</text>`}));
+ s.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe($("fig"));
+
+/* audio */
+let ctx=null,timer=null,step=0,nextT=0,cache={};
+function ks(f){const sr=ctx.sampleRate,len=Math.floor(sr*1.8),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/f));
+ for(let i=0;i<N;i++)d[i]=Math.random()*2-1;d[N]=d[0]*.99;for(let i=N+1;i<len;i++)d[i]=0.4985*(d[i-N]+d[i-N-1]);return b}
+function pluck(m,t,v){if(!cache[m])cache[m]=ks(440*2**((m-69)/12));const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=cache[m];g.gain.value=v;s.connect(g).connect(ctx.destination);s.start(t)}
+function click(t,acc){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.05)}
+function tick(){const w=W[S.view-1],steps=parse(w.p),dur=60/bpm/(w.g===3?3:2);
+ while(nextT<ctx.currentTime+.12){const k=step,b=bar0,ch=CH[sel[b%sel.length]];
+  if($("snd").checked)steps[k].forEach(t=>{const si=res(t,ch);if(ch.f[si]>=0)pluck(OPEN[si]+ch.f[si],nextT,fing(t)==="p"?.5:.36)});
+  if($("met").checked&&k%w.g===0)click(nextT,k===0);
+  setTimeout(()=>{if(timer){cur=k;bar=b;draw()}},Math.max(0,(nextT-ctx.currentTime)*1000));
+  step++;if(step>=steps.length){step=0;bar0++}nextT+=dur}}
+let bar0=0;
+function stop(){clearInterval(timer);timer=null;cur=-1;bar=0;$("play").textContent="▶ Play pattern";draw()}
+$("play").addEventListener("click",()=>{if(timer)return stop();try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){$("play").textContent="Sound not available";return}
+ if(!sel.length)sel=[W[S.view-1].c[0]];step=0;bar0=0;nextT=ctx.currentTime+.08;timer=setInterval(tick,25);tick();$("play").textContent="■ Stop"});
+$("slow").addEventListener("click",()=>setBpm(bpm-5));$("fast").addEventListener("click",()=>setBpm(bpm+5));
+$("bpm").addEventListener("input",e=>setBpm(+e.target.value));
+$("chips").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(!c)return;const v=c.dataset.c;
+ sel=sel.includes(v)?sel.filter(x=>x!==v):W[S.view-1].c.filter(x=>x===v||sel.includes(x));if(!sel.length)sel=[v];renderChips();if(!timer)draw()});
+
+/* practice timer */
+let tsec=0,tint=null;
+function tdraw(){const goal=W[S.view-1].mins*60,m=Math.floor(tsec/60),s=tsec%60;$("tval").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ $("arc").style.strokeDashoffset=276.5*(1-Math.min(1,tsec/goal));$("arc").style.stroke=tsec>=goal?"var(--ok)":"var(--brass)"}
+$("tgo").addEventListener("click",()=>{if(tint){clearInterval(tint);tint=null;$("tgo").textContent="Resume"}else{tint=setInterval(()=>{tsec++;tdraw()},1000);$("tgo").textContent="Pause"}});
+$("treset").addEventListener("click",()=>{clearInterval(tint);tint=null;tsec=0;$("tgo").textContent="Start";tdraw()});
+$("tuse").addEventListener("click",()=>{$("min").value=Math.max(1,Math.round(tsec/60));$("min").focus()});
+
+$("neck").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;if(timer)stop();S.view=+b.dataset.w;save();renderWeek()});
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;rating=b.dataset.r;[...$("seg").children].forEach(x=>x.classList.toggle("on",x===b))});
+$("log").addEventListener("submit",e=>{e.preventDefault();const n=S.view;if(n>S.unlocked)return;
+ S.logs.push({id:Date.now().toString(36),week:n,date:today(),min:Math.max(1,+$("min").value||0),bpm:+$("lbpm").value||null,rating,note:$("note").value.trim().slice(0,300)});
+ $("note").value="";lastDel=null;let up=false;if(n===S.unlocked&&n<12&&evalW(n).ok){S.unlocked++;up=true}save();renderWeek();
+ if(up)renderCoach(`<b>Week ${n+1} unlocked!</b> Tap fret ${n+1} on the neck when you're ready.<br>`)});
+$("skip").addEventListener("click",()=>{if(S.unlocked<12){S.unlocked++;S.view=S.unlocked;save();renderWeek()}});
+$("hist").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){const i=S.logs.findIndex(l=>l.id===d.dataset.del);if(i>=0){lastDel={l:S.logs[i],i};S.logs.splice(i,1);save();renderCoach();renderHist();renderTop()}}
+ if(e.target.id==="undo"&&lastDel){S.logs.splice(lastDel.i,0,lastDel.l);lastDel=null;save();renderCoach();renderHist();renderTop()}});
+if(!(S.view>=1&&S.view<=12))S.view=S.unlocked;renderWeek();
+window.BeeSharp={get:()=>S,apply(r){if(!r||!Array.isArray(r.logs))return;if(timer)stop();S=Object.assign({start:today(),unlocked:1,view:1,logs:[]},r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderWeek()}};
+document.dispatchEvent(new Event("beesharp:ready"));
+/* installable app */
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install").hidden=false});
+$("install").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("install").hidden=true}else{$("syncst").textContent="On iPhone: tap Share, then Add to Home Screen."}});
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))$("install").hidden=false;
+window.addEventListener("appinstalled",()=>{$("install").hidden=true});
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+<script type="module" src="js/cloud.js"></script>
+</body>
+</html>
