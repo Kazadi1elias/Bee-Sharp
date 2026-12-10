@@ -2,10 +2,10 @@
 // These values are not secret: access to data is protected by the rules in firestore.rules.
 // Leave apiKey as "YOUR_API_KEY" and the app runs in offline mode (progress saved on the device only).
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDLRNANTpmE5kQIFr6LCFh91hfsKAAMskk",
+  authDomain: "bee-sharp-b721a.firebaseapp.com",
+  projectId: "bee-sharp-b721a",
+  storageBucket: "bee-sharp-b721a.firebasestorage.app",
+  messagingSenderId: "147005987545",
+  appId: "1:147005987545:web:08e4c338f4fb05815b7cc8"
 };
